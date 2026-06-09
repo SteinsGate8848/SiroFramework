@@ -43,7 +43,7 @@ end
 ---@param key any 待校验的 key
 ---@param context string|nil 上下文（用于报错前缀）
 function Dictionary:_checkKey(key, context)
-    if self.valueType == "any" then
+    if self.keyType == "any" then
         return
     end
     if key == nil then

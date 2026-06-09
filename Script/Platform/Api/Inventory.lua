@@ -59,4 +59,31 @@ function Inventory.getCellUsage(uid)
     return need().getCellUsage(uid)
 end
 
+--- 给玩家背包添加物品([S]：凭空创建,自动尝试堆叠)
+---@param uid number|string 玩家 UID
+---@param itemId number 物品 ID(配置 ID)
+---@param count number 数量(默认 1)
+---@return number added 实际添加数量(失败 0)
+function Inventory.addItem(uid, itemId, count)
+    return need().addItem(uid, itemId, count)
+end
+
+--- 从玩家背包移除物品([S]：不生成掉落物)
+---@param uid number|string 玩家 UID
+---@param itemId number 物品 ID(配置 ID)
+---@param count number 数量(默认 1)
+---@return number removed 实际移除数量(失败 0)
+function Inventory.removeItem(uid, itemId, count)
+    return need().removeItem(uid, itemId, count)
+end
+
+--- 让玩家丢弃物品([S]：生成地面可拾取物)
+---@param uid number|string 玩家 UID
+---@param itemId number 物品 ID(配置 ID)
+---@param count number 数量(默认 1)
+---@return number dropped 实际丢弃数量(失败 0)
+function Inventory.dropItem(uid, itemId, count)
+    return need().dropItem(uid, itemId, count)
+end
+
 return Inventory

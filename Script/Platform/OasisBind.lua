@@ -17,6 +17,9 @@ function M.bindAll()
     require("Script.Platform.Api.Storage").bind(require("Script.Platform.Oasis.OasisStorage"))
     require("Script.Platform.Api.Inventory").bind(require("Script.Platform.Oasis.OasisInventory"))
     require("Script.Platform.Api.Widget").bind(require("Script.Platform.Oasis.OasisWidget"))
+    require("Script.Platform.Api.Player").bind(require("Script.Platform.Oasis.OasisPlayer"))
+    require("Script.Platform.Api.Sync").bind(require("Script.Platform.Oasis.OasisSync"))
+    require("Script.Platform.Api.Config").bind(require("Script.Platform.Oasis.OasisConfig"))
 end
 
 return M

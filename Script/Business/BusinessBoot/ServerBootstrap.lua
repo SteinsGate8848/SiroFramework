@@ -20,6 +20,7 @@ local ServerBootstrap = {}
 function ServerBootstrap.RegisterAll()
     Log.Info("[ServerBootstrap] 开始装配服务端业务")
     ServerBootstrap:MMReg("Script.Business.Server.BackPackFilter")
+    ServerBootstrap:MMReg("Script.Business.Server.AttributeServer")
     Log.Info("[ServerBootstrap] 服务端业务装配完成")
 end
 

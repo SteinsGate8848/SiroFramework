@@ -25,13 +25,19 @@
 ---@field ArrayList         ArrayList 数组集合
 ---@field Queue             Queue 队列
 ---@field Stack             Stack 栈
+---@field BigNumber         BigNumber 大数值类型(尾数+指数)
 ---@field EventSystem       EventSystem 本地事件总线
 ---@field LogSystem         LogSystem 日志
+---@field Formula           Formula 配置公式引擎(load 编译+缓存+沙箱)
+---@field AttributeSystem   AttributeSystem 属性系统(大数值/公式驱动/同步)
+---@field AttributeLoader   AttributeLoader 属性来源装载通用组件(schema 无关)
 ---@field NetSystem         NetSystem 网络协议层
 ---@field ArchiveSystem     ArchiveSystem 玩家存档
 ---@field BackpackSystem    BackpackSystem 背包查询
 ---@field UISystem          UISystem UI 模块基类
 ---@field GameEvents        GameEvents 游戏事件名常量表
+---@field Config            Config 配置表读取能力(平台无关)
+---@field Sync              Sync 属性同步能力(register 接线用,平台无关)
 ---@field Module            Module 模块基类
 ---@field ModuleManager     ModuleManager 模块管理器
 ---@field DelegateBridge    DelegateBridge 委托桥(引擎委托→EventSystem)
@@ -51,15 +57,23 @@ M.Dictionary = require("Script.System.Utils.Collections.Dictionary")
 M.ArrayList  = require("Script.System.Utils.Collections.ArrayList")
 M.Queue      = require("Script.System.Utils.Collections.Queue")
 M.Stack      = require("Script.System.Utils.Collections.Stack")
+M.BigNumber  = require("Script.System.Utils.BigNumber")
 
 -- ── System（平台无关服务）──────────────────────────────────────
 M.EventSystem    = require("Script.System.EventSystem")
 M.LogSystem      = require("Script.System.LogSystem")
+M.Formula        = require("Script.System.Attribute.Formula")
+M.AttributeSystem = require("Script.System.Attribute.AttributeSystem")
+M.AttributeLoader = require("Script.System.Attribute.AttributeLoader")
 M.NetSystem      = require("Script.System.NetSystem")
 M.ArchiveSystem  = require("Script.System.ArchiveSystem")
 M.BackpackSystem = require("Script.System.BackpackSystem")
 M.UISystem       = require("Script.System.UISystem")
 M.GameEvents     = require("Script.System.GameEvents")
+
+-- ── Platform 能力（无 System 包装的直用能力）─────────────────────
+M.Config = require("Script.Platform.Api.Config")
+M.Sync   = require("Script.Platform.Api.Sync")
 
 -- ── Kernel ─────────────────────────────────────────────────────
 M.Module        = require("Script.System.Kernel.Module")

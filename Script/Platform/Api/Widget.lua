@@ -65,4 +65,10 @@ function Widget.setVisibility(widget, visibility)
     return need().setVisibility(widget, visibility)
 end
 
+--- 销毁控件实例(从视口/父级卸载,之后丢弃引用由 GC 回收)
+---@param widget any 控件实例
+function Widget.destroy(widget)
+    return need().destroy(widget)
+end
+
 return Widget

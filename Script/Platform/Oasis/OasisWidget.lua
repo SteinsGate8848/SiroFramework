@@ -5,7 +5,7 @@
 ---       这是**唯一**出现 UE./UserWidget/ESlateVisibility 的 UI 文件。
 ---       负责把抽象的 Widget.Visibility 语义枚举映射到引擎 ESlateVisibility。
 ---
---- 接口契约(WidgetImpl)：loadClass / create / addToViewport / setVisibility
+--- 接口契约(WidgetImpl)：loadClass / create / addToViewport / setVisibility / destroy
 
 local Widget = require("Script.Platform.Api.Widget")
 
@@ -50,6 +50,16 @@ end
 ---@param visibility WidgetVisibility
 function OasisWidget.setVisibility(widget, visibility)
     widget:SetVisibility(slateVisibility(visibility))
+end
+
+--- 销毁控件实例：从父级(视口)卸载;无效实例直接跳过
+---@param widget any
+function OasisWidget.destroy(widget)
+    if widget == nil then return end
+    if UE ~= nil and UE.IsValid ~= nil and not UE.IsValid(widget) then
+        return
+    end
+    widget:RemoveFromParent()
 end
 
 return OasisWidget
